@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="rootForm"
+      xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.rentalps.DashboardController"
+      spacing="16" focusTraversable="true"
+      style="-fx-background-color: #f8fafc;"
+      prefWidth="760" prefHeight="570">
+    <padding>
+        <Insets top="24" right="30" bottom="24" left="30"/>
+    </padding>
+
+    <Label fx:id="labelJudul" text="FORM TAMBAH RENTAL PLAYSTATION"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #172554;"/>
+
+    <Label text="Lengkapi data penyewaan pada formulir berikut."
+           style="-fx-text-fill: #475569;"/>
+
+    <GridPane hgap="14" vgap="13">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Nama penyewa" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="inputNama" promptText="Masukkan nama penyewa"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Durasi (jam)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Spinner fx:id="inputDurasi" editable="true"
+                 GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Jenis PlayStation" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="pilihanPS" maxWidth="Infinity"
+                  promptText="Pilih PS3, PS4, atau PS5"
+                  GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Informasi tambahan" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="inputDetail" promptText="Detail sesuai jenis PS"
+                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Tanggal rental" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="tanggalRental" maxWidth="Infinity"
+                    GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Catatan" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextArea fx:id="catatan" promptText="Catatan tambahan (opsional)"
+                  prefRowCount="2" wrapText="true"
+                  GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="labelPetunjuk" wrapText="true"
+           style="-fx-text-fill: #1d4ed8;"/>
+
+    <CheckBox fx:id="checkboxKonfirmasi"
+              text="Saya sudah memeriksa data yang dimasukkan."/>
+
+    <HBox spacing="10">
+        <Button text="Simpan" onAction="#simpanRental"
+                style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Bersihkan" onAction="#bersihkanForm"/>
+        <Button text="Tambah Catatan" onAction="#tampilkanDialogCatatan"/>
+        <Button text="Kembali" onAction="#kembaliKeDashboard"/>
+    </HBox>
+</VBox>
